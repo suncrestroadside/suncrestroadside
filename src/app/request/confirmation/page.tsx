@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE, telHref } from "@/lib/site";
 
@@ -22,6 +23,9 @@ export default async function Confirmation({
       <p className="text-slate-700">
         Need us faster?{" "}
         <a href={telHref(SITE.phone)} className="font-bold underline">Call {SITE.phone}</a>
+      </p>
+      <p className="text-slate-700">
+        Payment is taken after service. <Link href="/pay" className="font-bold underline">Pay online</Link> once you&apos;re done.
       </p>
     </div>
   );
