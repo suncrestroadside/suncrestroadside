@@ -1,9 +1,9 @@
 # Progress
 
-**NEXT STEP:** T1
+**NEXT STEP:** T2
 
 ## Tasks
-- [ ] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
+- [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
 - [ ] T2 Home page. AC: business name, 24/7 + area, tap-to-call button, links to Services/Request; mobile-first.
 - [ ] T3 Services data + Services page. AC: 5 services from `services.ts` with description + placeholder image; Deka logo placeholder on battery; no prices.
 - [ ] T4 Request form UI + prefill. AC: `?service=slug` preselects; fields name/phone/service/vehicle/location/notes; validation messages; GPS button + typed address fallback.

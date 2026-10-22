@@ -38,3 +38,6 @@ GitHub repo -> Vercel auto-deploy; env vars set in Vercel; custom domain by owne
 
 ## Monthly cost
 Vercel Hobby $0 (Pro $20 if commercial terms require it; commercial use technically needs Pro), Resend $0, Turnstile $0, Towbook existing plan, Square fees ~2.9% + 30c per payment. Domain ~$1-2/mo. Estimate: $0-22/mo plus payment fees.
+
+## Tailwind integration
+`@tailwindcss/turbopack` (installed by the official create-next-app Tailwind template) is the Tailwind build plugin, part of the approved Tailwind CSS choice.
