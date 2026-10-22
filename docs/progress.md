@@ -1,13 +1,13 @@
 # Progress
 
-**NEXT STEP:** T5
+**NEXT STEP:** T6
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
 - [x] T2 Home page (service area text is a placeholder until owner supplies it via NEXT_PUBLIC_SERVICE_AREA). AC: business name, 24/7 + area, tap-to-call button, links to Services/Request; mobile-first.
 - [x] T3 Services data + Services page. AC: 5 services from `services.ts` with description + placeholder image; Deka logo placeholder on battery; no prices.
 - [x] T4 Request form UI + prefill. AC: `?service=slug` preselects; fields name/phone/service/vehicle/location/notes; validation messages; GPS button + typed address fallback.
-- [ ] T5 `POST /api/request` with validation, Turnstile, honeypot, rate limit. AC: invalid/spam rejected; valid returns 200 (Towbook stubbed).
+- [x] T5 `POST /api/request` with validation, Turnstile, honeypot, rate limit. AC: invalid/spam rejected; valid returns 200 (Towbook stubbed).
 - [ ] T6 Towbook spike. AC: documented in `docs/towbook.md` what the API allows (needs owner's credentials); decision on fallback.
 - [ ] T7 Towbook integration + email fallback. AC: valid request creates call (or sends dispatch email on failure); confirmation page shows call number + dispatch phone.
 - [ ] T8 Square payment (after service). AC: payment link/page works in sandbox; amount not client-controlled.

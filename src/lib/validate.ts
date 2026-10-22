@@ -23,6 +23,9 @@ export function validateRequest(v: RequestInput): RequestErrors {
   } else if (!v.coords && v.address.trim().length < 5) {
     e.address = "Share your location or type where you are (street, city, nearest cross street).";
   }
+  if (v.coords && !/^-?\d{1,3}\.\d+,-?\d{1,3}\.\d+$/.test(v.coords)) {
+    e.coords = "Invalid location.";
+  }
   if (v.notes.length > 500) e.notes = "Keep notes under 500 characters.";
   return e;
 }

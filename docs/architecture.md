@@ -9,7 +9,7 @@ Next.js (App Router, TypeScript), Tailwind CSS, Vercel hosting. No database. Ser
 - `/request` Request form (client form, posts to API)
 - `/request/confirmation` Confirmation (call number, dispatch phone)
 - `/privacy`, `/terms`
-- `POST /api/request` validate (zod) -> verify Turnstile -> create Towbook call -> on failure email dispatch
+- `POST /api/request` validate (hand-written `validateRequest`, no zod) -> verify Turnstile -> create Towbook call -> on failure email dispatch
 - `GET /api/pay/[id]` or static Square payment link page (decided in the Square task)
 
 ## Service-selection handoff

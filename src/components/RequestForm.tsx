@@ -1,8 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Script from "next/script";
 import { SERVICES } from "@/data/services";
 import { validateRequest, type RequestErrors, type RequestInput } from "@/lib/validate";
+
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
 
 const field =
   "mt-1 block w-full rounded-lg border border-slate-400 px-3 py-3 text-base";
@@ -19,6 +26,9 @@ export default function RequestForm({ initialService }: { initialService: string
   });
   const [errors, setErrors] = useState<RequestErrors>({});
   const [gpsStatus, setGpsStatus] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [formError, setFormError] = useState("");
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   const set = (k: keyof RequestInput) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -43,7 +53,7 @@ export default function RequestForm({ initialService }: { initialService: string
     );
   }
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const errs = validateRequest(values);
     setErrors(errs);
@@ -51,7 +61,32 @@ export default function RequestForm({ initialService }: { initialService: string
       document.getElementById(`f-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
-    // TODO(T5): POST to /api/request
+    const data = new FormData(e.currentTarget);
+    setStatus("sending");
+    setFormError("");
+    try {
+      const res = await fetch("/api/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          website: data.get("website"),
+          turnstileToken: data.get("cf-turnstile-response"),
+        }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        setStatus("done"); // TODO(T7): redirect to /request/confirmation
+        return;
+      }
+      window.turnstile?.reset(); // tokens are single-use
+      if (json.errors) setErrors(json.errors);
+      setFormError(json.error ?? "Please check the form and try again.");
+    } catch {
+      window.turnstile?.reset();
+      setFormError("Couldn't send your request. Please call us instead.");
+    }
+    setStatus("idle");
   }
 
   const err = (k: keyof RequestInput) =>
@@ -67,7 +102,18 @@ export default function RequestForm({ initialService }: { initialService: string
   });
 
   return (
+    status === "done" ? (
+      <p role="status" className="rounded-lg bg-green-100 p-4 font-semibold text-green-900">
+        Request received. Dispatch will contact you shortly.
+      </p>
+    ) : (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
+      {siteKey && (
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+      )}
+      <div className="hidden" aria-hidden="true">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <div>
         <label htmlFor="f-service" className="font-semibold">Service needed</label>
         <select {...a11y("service")} value={values.service} onChange={set("service")} className={field}>
@@ -112,9 +158,18 @@ export default function RequestForm({ initialService }: { initialService: string
         <textarea {...a11y("notes")} rows={3} maxLength={500} value={values.notes} onChange={set("notes")} className={field} />
         {err("notes")}
       </div>
-      <button type="submit" className="w-full rounded-lg bg-amber-500 px-6 py-4 text-lg font-bold text-slate-900">
-        Request help
+      {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} />}
+      {formError && (
+        <p role="alert" className="font-medium text-red-700">{formError}</p>
+      )}
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="w-full rounded-lg bg-amber-500 px-6 py-4 text-lg font-bold text-slate-900 disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending…" : "Request help"}
       </button>
     </form>
+    )
   );
 }
