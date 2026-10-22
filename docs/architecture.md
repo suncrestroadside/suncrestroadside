@@ -1,0 +1,40 @@
+# Architecture
+
+## Stack
+Next.js (App Router, TypeScript), Tailwind CSS, Vercel hosting. No database. Server-side route handlers for Towbook, Square, email. Email via Resend (free tier) for the dispatch fallback. Spam protection via Cloudflare Turnstile (free) + honeypot + simple per-IP rate limit. Exact package versions checked at install time. Any other package/service needs approval.
+
+## Routes
+- `/` Home
+- `/services` Services (each card links to `/request?service=<slug>`)
+- `/request` Request form (client form, posts to API)
+- `/request/confirmation` Confirmation (call number, dispatch phone)
+- `/privacy`, `/terms`
+- `POST /api/request` validate (zod) -> verify Turnstile -> create Towbook call -> on failure email dispatch
+- `GET /api/pay/[id]` or static Square payment link page (decided in the Square task)
+
+## Service-selection handoff
+Services defined once in `src/data/services.ts` (slug, name, description, image). Services page links with `?service=slug`; request form reads it, validates against the list, allows change.
+
+## Towbook
+Server-only client in `src/lib/towbook.ts`. First task: spike to verify API access and what it supports (call creation, location-link SMS). If unsupported, fall back to email-to-dispatch (and Towbook email intake if available) and tell the owner. Payload mapping documented in the file.
+
+## Square
+Payment after service. Preferred: dispatch sends a Square-hosted Payment Link (no code, no card data on our site). Site provides a `/pay` page explaining/linking to it, or Square Web Payments SDK if the owner wants on-site payment (decision in task, needs approval). Amounts never come from the client.
+
+## Location
+GPS button (browser geolocation) giving coordinates plus a typed-address fallback. Sent only to Towbook/dispatch, never stored or logged by us.
+
+## Images
+Static files in `public/` via `next/image`; placeholders until real photos arrive.
+
+## Security
+No secrets in client code; Towbook/Square/Resend/Turnstile secrets server-side only. Server-side validation, rate limiting, no PII in logs, security headers.
+
+## Env vars (`.env.example`)
+TOWBOOK_API_KEY, TOWBOOK_BASE_URL, SQUARE_ACCESS_TOKEN, SQUARE_ENV, SQUARE_PAYMENT_LINK_URL, RESEND_API_KEY, DISPATCH_EMAIL, NEXT_PUBLIC_DISPATCH_PHONE, NEXT_PUBLIC_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, NEXT_PUBLIC_SITE_URL.
+
+## Deployment
+GitHub repo -> Vercel auto-deploy; env vars set in Vercel; custom domain by owner.
+
+## Monthly cost
+Vercel Hobby $0 (Pro $20 if commercial terms require it; commercial use technically needs Pro), Resend $0, Turnstile $0, Towbook existing plan, Square fees ~2.9% + 30c per payment. Domain ~$1-2/mo. Estimate: $0-22/mo plus payment fees.
