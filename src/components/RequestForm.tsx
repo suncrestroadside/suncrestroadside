@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Script from "next/script";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SERVICES } from "@/data/services";
 import { validateRequest, type RequestErrors, type RequestInput } from "@/lib/validate";
@@ -159,6 +160,12 @@ export default function RequestForm({ initialService }: { initialService: string
         <textarea {...a11y("notes")} rows={3} maxLength={500} value={values.notes} onChange={set("notes")} className={field} />
         {err("notes")}
       </div>
+      <p className="text-sm text-slate-700">
+        By requesting help you agree to our{" "}
+        <Link href="/terms" className="underline">Terms</Link> and{" "}
+        <Link href="/privacy" className="underline">Privacy Policy</Link> and consent to
+        text messages about your request (message and data rates may apply; reply STOP to opt out).
+      </p>
       {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} />}
       {formError && (
         <p role="alert" className="font-medium text-red-700">{formError}</p>
