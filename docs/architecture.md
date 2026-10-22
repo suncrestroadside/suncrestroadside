@@ -31,7 +31,7 @@ Static files in `public/` via `next/image`; placeholders until real photos arriv
 No secrets in client code; Towbook/Square/Resend/Turnstile secrets server-side only. Server-side validation, rate limiting, no PII in logs, security headers.
 
 ## Env vars (`.env.example`)
-TOWBOOK_API_KEY, TOWBOOK_BASE_URL, SQUARE_ACCESS_TOKEN, SQUARE_ENV, SQUARE_PAYMENT_LINK_URL, RESEND_API_KEY, DISPATCH_EMAIL, NEXT_PUBLIC_DISPATCH_PHONE, NEXT_PUBLIC_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, NEXT_PUBLIC_SITE_URL.
+TOWBOOK_API_KEY, TOWBOOK_BASE_URL, SQUARE_ACCESS_TOKEN, SQUARE_ENV, SQUARE_PAYMENT_LINK_URL, RESEND_API_KEY, DISPATCH_EMAIL, DISPATCH_FROM_EMAIL (verified Resend sender, required in production), NEXT_PUBLIC_SERVICE_AREA, NEXT_PUBLIC_DISPATCH_PHONE, NEXT_PUBLIC_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, NEXT_PUBLIC_SITE_URL.
 
 ## Deployment
 GitHub repo -> Vercel auto-deploy; env vars set in Vercel; custom domain by owner.

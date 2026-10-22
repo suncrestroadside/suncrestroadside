@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { validateRequest, type RequestInput } from "@/lib/validate";
 import { rateLimited } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { createTowbookCall } from "@/lib/towbook";
+import { emailDispatch } from "@/lib/dispatch-email";
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
@@ -47,6 +49,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Verification failed. Please try again." }, { status: 400 });
   }
 
-  // TODO(T7): create the Towbook call; email dispatch on failure. Never log PII.
-  return NextResponse.json({ ok: true });
+  // Primary: Towbook. Fallback: email dispatch. Never log PII.
+  try {
+    const { callId } = await createTowbookCall(input);
+    return NextResponse.json({ ok: true, ref: callId });
+  } catch (err) {
+    console.error(`towbook unavailable: ${err instanceof Error ? err.message : "unknown"}`);
+    if (await emailDispatch(input, "Towbook unavailable")) {
+      return NextResponse.json({ ok: true });
+    }
+  }
+
+  // Nothing is configured in local dev: accept so the form can be exercised.
+  if (process.env.NODE_ENV !== "production") return NextResponse.json({ ok: true });
+
+  return NextResponse.json(
+    { error: "We couldn't send your request. Please call us right away." },
+    { status: 502 },
+  );
 }

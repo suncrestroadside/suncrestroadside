@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 import { SERVICES } from "@/data/services";
 import { validateRequest, type RequestErrors, type RequestInput } from "@/lib/validate";
 
@@ -26,8 +27,9 @@ export default function RequestForm({ initialService }: { initialService: string
   });
   const [errors, setErrors] = useState<RequestErrors>({});
   const [gpsStatus, setGpsStatus] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [formError, setFormError] = useState("");
+  const router = useRouter();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   const set = (k: keyof RequestInput) =>
@@ -76,7 +78,11 @@ export default function RequestForm({ initialService }: { initialService: string
       });
       const json = await res.json();
       if (res.ok) {
-        setStatus("done"); // TODO(T7): redirect to /request/confirmation
+        router.push(
+          json.ref
+            ? `/request/confirmation?ref=${encodeURIComponent(json.ref)}`
+            : "/request/confirmation",
+        );
         return;
       }
       window.turnstile?.reset(); // tokens are single-use
@@ -102,11 +108,6 @@ export default function RequestForm({ initialService }: { initialService: string
   });
 
   return (
-    status === "done" ? (
-      <p role="status" className="rounded-lg bg-green-100 p-4 font-semibold text-green-900">
-        Request received. Dispatch will contact you shortly.
-      </p>
-    ) : (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       {siteKey && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
@@ -170,6 +171,5 @@ export default function RequestForm({ initialService }: { initialService: string
         {status === "sending" ? "Sending…" : "Request help"}
       </button>
     </form>
-    )
   );
 }
