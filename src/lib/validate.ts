@@ -8,6 +8,7 @@ export type RequestInput = {
   address: string;
   coords: string; // "lat,lng" from the GPS button, or ""
   notes: string;
+  consent: boolean; // agreed to terms + SMS
 };
 
 export type RequestErrors = Partial<Record<keyof RequestInput, string>>;
@@ -26,6 +27,7 @@ export function validateRequest(v: RequestInput): RequestErrors {
   if (v.coords && !/^-?\d{1,3}\.\d+,-?\d{1,3}\.\d+$/.test(v.coords)) {
     e.coords = "Invalid location.";
   }
+  if (!v.consent) e.consent = "Please agree to continue.";
   if (v.notes.length > 500) e.notes = "Keep notes under 500 characters.";
   return e;
 }

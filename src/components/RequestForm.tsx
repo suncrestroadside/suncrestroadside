@@ -25,6 +25,7 @@ export default function RequestForm({ initialService }: { initialService: string
     address: "",
     coords: "",
     notes: "",
+    consent: false,
   });
   const [errors, setErrors] = useState<RequestErrors>({});
   const [gpsStatus, setGpsStatus] = useState("");
@@ -80,9 +81,8 @@ export default function RequestForm({ initialService }: { initialService: string
       const json = await res.json();
       if (res.ok) {
         router.push(
-          json.ref
-            ? `/request/confirmation?ref=${encodeURIComponent(json.ref)}`
-            : "/request/confirmation",
+          `/request/confirmation?service=${encodeURIComponent(values.service)}` +
+            (json.ref ? `&ref=${encodeURIComponent(json.ref)}` : ""),
         );
         return;
       }
@@ -160,12 +160,25 @@ export default function RequestForm({ initialService }: { initialService: string
         <textarea {...a11y("notes")} rows={3} maxLength={500} value={values.notes} onChange={set("notes")} className={field} />
         {err("notes")}
       </div>
-      <p className="text-sm text-slate-700">
-        By requesting help you agree to our{" "}
-        <Link href="/terms" className="underline">Terms</Link> and{" "}
-        <Link href="/privacy" className="underline">Privacy Policy</Link> and consent to
-        text messages about your request (message and data rates may apply; reply STOP to opt out).
-      </p>
+      <div>
+        <label className="flex items-start gap-3 text-sm text-slate-800">
+          <input
+            id="f-consent"
+            type="checkbox"
+            checked={values.consent}
+            onChange={(e) => setValues((v) => ({ ...v, consent: e.target.checked }))}
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={errors.consent ? "e-consent" : undefined}
+            className="mt-1 h-6 w-6 shrink-0"
+          />
+          <span>
+            I agree to the <Link href="/terms" className="underline">Terms</Link> and{" "}
+            <Link href="/privacy" className="underline">Privacy Policy</Link>, and consent to
+            text messages about my request (message and data rates may apply; reply STOP to opt out).
+          </span>
+        </label>
+        {err("consent")}
+      </div>
       {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} />}
       {formError && (
         <p role="alert" className="font-medium text-red-700">{formError}</p>

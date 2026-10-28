@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GoogleTag from "@/components/GoogleTag";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: {
         <Header />
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
         <Footer />
+        <GoogleTag />
       </body>
     </html>
   );

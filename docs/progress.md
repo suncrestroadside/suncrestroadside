@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T10
+**NEXT STEP:** T10 (update smoke tests for consent checkbox + pay options)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -16,11 +16,11 @@
 - [ ] T11 Polish: SEO/meta, favicon, accessibility pass, Lighthouse mobile >= 90, security headers.
 - [ ] T12 Deploy to Vercel + README. AC: live URL works; README per CLAUDE.md.
 
-## Proposed new tasks (pending owner approval, see docs/owner-answers.md)
-- [ ] T13 Fixed prices per service in `services.ts`, shown on Services page and request form. AC: price from server-side data only; needs owner's price list.
-- [ ] T14 Pay-upfront flow: after request, show amount + pay options (Square link, Venmo, Cash App handles) before/with confirmation. AC: amount derived server-side from service; confirmation text explains dispatch starts after payment.
-- [ ] T15 Required SMS-consent checkbox on the form, sent with the request. AC: cannot submit unchecked; server rejects without it.
-- [ ] T16 Google marketing: GA4/Ads tag (consent-aware) + Google Business Profile link. AC: needs approval and IDs from owner.
+## Proposed new tasks (approved 2026-10-27, built; need owner price list, handles, IDs)
+- [x] T13 Fixed prices per service in `services.ts`, shown on Services page and request form. AC: price from server-side data only; needs owner's price list.
+- [x] T14 Pay-upfront flow: after request, show amount + pay options (Square link, Venmo, Cash App handles) before/with confirmation. AC: amount derived server-side from service; confirmation text explains dispatch starts after payment.
+- [x] T15 Required SMS-consent checkbox on the form, sent with the request. AC: cannot submit unchecked; server rejects without it.
+- [x] T16 Google marketing: GA4/Ads tag (consent-aware) + Google Business Profile link. AC: needs approval and IDs from owner.
 
 ## Open items before launch
 - Owner: dispatch phone/email, verified Resend sender, service area, real photos, Deka logo permission, Square payment link, Turnstile keys.

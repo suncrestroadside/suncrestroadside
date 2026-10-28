@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/data/services";
+import { formatPrice } from "@/lib/payment";
 
 export const metadata: Metadata = { title: "Services" };
 
@@ -10,7 +11,7 @@ export default function ServicesPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-slate-900">Our services</h1>
       <p className="text-slate-700">
-        Call us for a quote. Pick a service below to start your request.
+        Fixed rates, paid upfront. Pick a service below to start your request.
       </p>
       <ul className="space-y-6">
         {SERVICES.map((s) => (
@@ -25,6 +26,9 @@ export default function ServicesPage() {
             <div className="space-y-3 p-4">
               <h2 className="text-xl font-bold text-slate-900">{s.name}</h2>
               <p className="text-slate-700">{s.description}</p>
+              <p className="font-bold text-slate-900">
+                {s.price != null ? formatPrice(s.price) : "Fixed price: confirmed by dispatch"}
+              </p>
               {s.brand && (
                 <Image
                   src={s.brand.logo}

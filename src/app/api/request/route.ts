@@ -39,6 +39,7 @@ export async function POST(req: Request) {
     address: str(body.address),
     coords: str(body.coords),
     notes: str(body.notes),
+    consent: body.consent === true,
   };
   const errors = validateRequest(input);
   if (Object.keys(errors).length > 0) {
@@ -61,7 +62,9 @@ export async function POST(req: Request) {
   }
 
   // Nothing is configured in local dev: accept so the form can be exercised.
-  if (process.env.NODE_ENV !== "production") return NextResponse.json({ ok: true });
+  if (process.env.NODE_ENV !== "production") {
+    return NextResponse.json({ ok: true });
+  }
 
   return NextResponse.json(
     { error: "We couldn't send your request. Please call us right away." },

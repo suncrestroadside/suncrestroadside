@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import PaymentOptions from "@/components/PaymentOptions";
 import { SITE, telHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Request received" };
@@ -7,9 +7,10 @@ export const metadata: Metadata = { title: "Request received" };
 export default async function Confirmation({
   searchParams,
 }: {
-  searchParams: Promise<{ ref?: string | string[] }>;
+  searchParams: Promise<{ ref?: string | string[]; service?: string | string[] }>;
 }) {
-  const { ref } = await searchParams;
+  const { ref, service } = await searchParams;
+  const slug = Array.isArray(service) ? service[0] : service;
   const callRef = (Array.isArray(ref) ? ref[0] : ref)?.slice(0, 40);
 
   return (
@@ -17,16 +18,14 @@ export default async function Confirmation({
       <h1 className="text-3xl font-bold text-slate-900">Request received</h1>
       {callRef && <p className="text-lg">Your reference: <strong>{callRef}</strong></p>}
       <p className="text-slate-700">
-        Dispatch will contact you shortly. Keep your phone nearby and stay safe,
+        Dispatch will contact you shortly and begins once payment is confirmed. Keep your phone nearby and stay safe,
         away from traffic.
       </p>
       <p className="text-slate-700">
         Need us faster?{" "}
         <a href={telHref(SITE.phone)} className="font-bold underline">Call {SITE.phone}</a>
       </p>
-      <p className="text-slate-700">
-        Payment is taken after service. <Link href="/pay" className="font-bold underline">Pay online</Link> once you&apos;re done.
-      </p>
+      <PaymentOptions slug={slug} />
     </div>
   );
 }
