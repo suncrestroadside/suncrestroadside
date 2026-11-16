@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T10 (update smoke tests for consent checkbox + pay options)
+**NEXT STEP:** T11 (polish: SEO/meta, favicon, a11y pass, Lighthouse, security headers)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -12,7 +12,7 @@
 - [~] T7 (email fallback + confirmation page DONE; real Towbook call creation pending T6) Towbook integration + email fallback. AC: valid request creates call (or sends dispatch email on failure); confirmation page shows call number + dispatch phone.
 - [x] T8 Square payment (after service). AC: payment link/page works in sandbox; amount not client-controlled.
 - [x] T9 Privacy + Terms pages (SMS consent text) and footer links. AC: pages exist, linked, consent shown on form.
-- [ ] T10 Playwright smoke suite (3-5 tests). AC: mobile pages load, prefill works, validation, submit (mocked), payment page reached.
+- [x] T10 Playwright smoke suite (3-5 tests). AC: mobile pages load, prefill works, validation, submit (mocked), payment page reached.
 - [ ] T11 Polish: SEO/meta, favicon, accessibility pass, Lighthouse mobile >= 90, security headers.
 - [ ] T12 Deploy to Vercel + README. AC: live URL works; README per CLAUDE.md.
 
@@ -22,7 +22,10 @@
 - [x] T15 Required SMS-consent checkbox on the form, sent with the request. AC: cannot submit unchecked; server rejects without it.
 - [x] T16 Google marketing: GA4/Ads tag (consent-aware) + Google Business Profile link. AC: needs approval and IDs from owner.
 
+- [x] T17 Reviews page `/reviews` + home teaser, data in `src/data/reviews.ts` (empty until real reviews supplied; never fabricated). Ref site uses a Trustindex Google widget.
+
 ## Open items before launch
+- ALL owner questions live in `docs/questions-for-owner.md`.
 - Owner: dispatch phone/email, verified Resend sender, service area, real photos, Deka logo permission, Square payment link, Turnstile keys.
 - Owner: Towbook API access (T6). Until then requests go to dispatch by email.
 - Legal pages are draft templates: have them reviewed. Decide on a required SMS-consent checkbox (TCPA) and reconcile SMS wording with what Towbook actually sends.

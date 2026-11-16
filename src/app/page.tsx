@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SITE, telHref } from "@/lib/site";
 import { SERVICES } from "@/data/services";
+import { REVIEWS } from "@/data/reviews";
+import ReviewList from "@/components/ReviewList";
 
 export default function Home() {
   return (
@@ -41,6 +43,18 @@ export default function Home() {
           See all services
         </Link>
       </section>
+
+      {REVIEWS.length > 0 && (
+        <section aria-labelledby="reviews-heading" className="space-y-3">
+          <h2 id="reviews-heading" className="text-xl font-bold text-slate-900">
+            What customers say
+          </h2>
+          <ReviewList limit={3} />
+          <Link href="/reviews" className="inline-block py-2 font-semibold underline">
+            Read all reviews
+          </Link>
+        </section>
+      )}
 
       <section aria-labelledby="area-heading" className="space-y-2">
         <h2 id="area-heading" className="text-xl font-bold text-slate-900">
