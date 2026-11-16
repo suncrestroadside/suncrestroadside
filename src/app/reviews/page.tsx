@@ -16,6 +16,15 @@ export default function ReviewsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-slate-900">Customer reviews</h1>
+      {hasLink && (
+        <a
+          href={googleUrl}
+          rel="noopener noreferrer"
+          className="inline-block rounded-lg bg-amber-500 px-5 py-3 font-bold text-slate-900"
+        >
+          See and leave a review on Google
+        </a>
+      )}
       {REVIEWS.length > 0 ? (
         <>
           <p className="flex items-center gap-2 text-lg">
@@ -28,15 +37,6 @@ export default function ReviewsPage() {
         </>
       ) : (
         <p className="text-slate-700">Customer reviews are coming soon.</p>
-      )}
-      {hasLink && (
-        <a
-          href={googleUrl}
-          rel="noopener noreferrer"
-          className="inline-block rounded-lg bg-amber-500 px-5 py-3 font-bold text-slate-900"
-        >
-          See and leave a review on Google
-        </a>
       )}
       <p>
         <Link href="/request" className="font-semibold underline">Need help now? Request service</Link>
