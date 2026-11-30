@@ -9,14 +9,16 @@ export default function NextSteps({ slug }: { slug?: string }) {
         <p className="text-slate-700">
           {service.name}:{" "}
           <strong>
-            {service.price != null ? `${formatPrice(service.price)} (fixed rate)` : service.priceNote}
+            {service.price != null
+              ? `${formatPrice(service.price)} (fixed rate)`
+              : (service.priceNote ?? "price confirmed by dispatch")}
           </strong>
         </p>
       )}
       <ol className="list-inside list-decimal space-y-1 text-slate-700">
-        <li>You&apos;ll get a text from us with a secure link.</li>
-        <li>Use the link to confirm your location and pay by card through Square.</li>
-        <li>Dispatch is sent once payment is made.</li>
+        <li>Dispatch will contact you shortly to confirm your request.</li>
+        <li>You&apos;ll be sent a secure link to confirm your location and pay by card through Square.</li>
+        <li>Your service is dispatched once payment is made.</li>
       </ol>
       <p className="text-sm text-slate-700">Card details are entered on Square, never on this site.</p>
     </section>

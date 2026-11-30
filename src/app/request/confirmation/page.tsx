@@ -18,7 +18,7 @@ export default async function Confirmation({
       <h1 className="text-3xl font-bold text-slate-900">Request received</h1>
       {callRef && <p className="text-lg">Your reference: <strong>{callRef}</strong></p>}
       <p className="text-slate-700">
-        Watch your phone for our text. Keep your phone nearby and stay safe,
+        Keep your phone nearby. Keep your phone nearby and stay safe,
         away from traffic.
       </p>
       <p className="text-slate-700">

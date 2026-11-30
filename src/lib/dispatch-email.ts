@@ -33,7 +33,7 @@ export async function emailDispatch(input: RequestInput, reason: string): Promis
       body: JSON.stringify({
         from: from ?? "Suncrest Requests <onboarding@resend.dev>",
         to: [to],
-        subject: `Roadside request: ${service}`,
+        subject: `Roadside request: ${service}${input.address || input.coords ? "" : " [NO LOCATION - ask caller]"}`,
         text: lines.join("\n"),
       }),
     });
