@@ -142,7 +142,7 @@ export default function RequestForm({ initialService }: { initialService: string
         {err("vehicle")}
       </div>
       <div className="space-y-2">
-        <span className="font-semibold">Where are you?</span>
+        <span className="font-semibold">Where are you? (optional)</span>
         <button
           type="button"
           onClick={useGps}
@@ -151,7 +151,7 @@ export default function RequestForm({ initialService }: { initialService: string
           Use my current location
         </button>
         <p role="status" className="text-sm text-slate-700">{gpsStatus}</p>
-        <label htmlFor="f-address" className="block text-sm">Or type your location / nearest landmark</label>
+        <label htmlFor="f-address" className="block text-sm">Or type your location / nearest landmark (you can also confirm it in our text)</label>
         <input {...a11y("address")} autoComplete="street-address" value={values.address} onChange={set("address")} className={field} />
         {err("address")}
       </div>

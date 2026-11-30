@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PaymentOptions from "@/components/PaymentOptions";
+import NextSteps from "@/components/NextSteps";
 import { SITE, telHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Request received" };
@@ -18,14 +18,14 @@ export default async function Confirmation({
       <h1 className="text-3xl font-bold text-slate-900">Request received</h1>
       {callRef && <p className="text-lg">Your reference: <strong>{callRef}</strong></p>}
       <p className="text-slate-700">
-        Dispatch will contact you shortly and begins once payment is confirmed. Keep your phone nearby and stay safe,
+        Watch your phone for our text. Keep your phone nearby and stay safe,
         away from traffic.
       </p>
       <p className="text-slate-700">
         Need us faster?{" "}
         <a href={telHref(SITE.phone)} className="font-bold underline">Call {SITE.phone}</a>
       </p>
-      <PaymentOptions slug={slug} />
+      <NextSteps slug={slug} />
     </div>
   );
 }

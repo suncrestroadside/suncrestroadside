@@ -8,7 +8,6 @@ export default function Footer() {
         <span>© {SITE.name}</span>
         <span className="flex gap-4">
           <Link href="/reviews">Reviews</Link>
-          <Link href="/pay">Pay</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </span>

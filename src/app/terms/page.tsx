@@ -19,8 +19,10 @@ export default function Terms() {
       </p>
       <h2 className="text-xl font-bold">Pricing and payment</h2>
       <p>
-        Prices are quoted by our dispatcher before work begins. Payment is due
-        after service is completed and is processed securely by Square.
+        Services are charged at the fixed rate shown on our website, or, where
+        noted (for example battery installation), at the price confirmed by our
+        dispatcher. Payment is made upfront by card through Square before
+        dispatch.
       </p>
       <h2 className="text-xl font-bold">Your responsibilities</h2>
       <p>

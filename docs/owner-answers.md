@@ -20,3 +20,11 @@
 - Prices become visible per service (fixed rate) and payment moves BEFORE dispatch (pay upfront).
 - Venmo/Cash App have no card-style checkout API; use their pay links/handles shown after the request (manual confirm by dispatch).
 - Google marketing: Google Analytics/Ads tag + Google Business Profile link; needs a new third-party script.
+
+## Round 2 (2026-11-30) — supersedes earlier payment/pricing answers
+- Prices: tire change $84.99; fuel delivery $65; lockout $65; jumpstart $65; battery installation varies by battery (dispatch confirms).
+- Towbook autopopulates the call from the selected service; Towbook sends the customer the location input + Square payment link. Towbook HAS API access.
+- Payment: upfront, card via Square only (Venmo / Cash App dropped). Handled through Towbook, not our own Square links.
+- Free tiers where possible; Vercel Hobby is non-commercial, so Pro needed at launch.
+- Service copy: we write it, owner reviews. Business/license number and motor club page: not needed.
+- Later: email/domain, ZIP list, accounts, photos, Deka, Google IDs, Business Profile link, legal pages.

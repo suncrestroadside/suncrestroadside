@@ -8,7 +8,7 @@
 - [x] T3 Services data + Services page. AC: 5 services from `services.ts` with description + placeholder image; Deka logo placeholder on battery; no prices.
 - [x] T4 Request form UI + prefill. AC: `?service=slug` preselects; fields name/phone/service/vehicle/location/notes; validation messages; GPS button + typed address fallback.
 - [x] T5 `POST /api/request` with validation, Turnstile, honeypot, rate limit. AC: invalid/spam rejected; valid returns 200 (Towbook stubbed).
-- [ ] T6 (BLOCKED: needs owner Towbook credentials/docs; skipped for now) Towbook spike. AC: documented in `docs/towbook.md` what the API allows (needs owner's credentials); decision on fallback.
+- [ ] T6 (Towbook confirmed to have API access; BLOCKED only on API docs + key from owner) Towbook spike. AC: documented in `docs/towbook.md` what the API allows (needs owner's credentials); decision on fallback.
 - [~] T7 (email fallback + confirmation page DONE; real Towbook call creation pending T6) Towbook integration + email fallback. AC: valid request creates call (or sends dispatch email on failure); confirmation page shows call number + dispatch phone.
 - [x] T8 Square payment (after service). AC: payment link/page works in sandbox; amount not client-controlled.
 - [x] T9 Privacy + Terms pages (SMS consent text) and footer links. AC: pages exist, linked, consent shown on form.
@@ -29,3 +29,8 @@
 - Owner: dispatch phone/email, verified Resend sender, service area, real photos, Deka logo permission, Square payment link, Turnstile keys.
 - Owner: Towbook API access (T6). Until then requests go to dispatch by email.
 - Legal pages are draft templates: have them reviewed. Decide on a required SMS-consent checkbox (TCPA) and reconcile SMS wording with what Towbook actually sends.
+
+## 2026-11-30 changes
+- Prices set (tire 84.99, fuel/lockout/jumpstart 65, battery varies). Payment is now Towbook-driven Square (upfront). Venmo/Cash App dropped; request form location is now optional (Towbook text link collects it).
+- TODO cleanup (needs user OK to delete, blocked by safety check): `src/app/pay/` and `src/components/PaymentOptions.tsx` are now unused; then trim `src/lib/payment.ts` to `findService` + `formatPrice`.
+- Security: `npm audit` flags next@16.4.2; patch 16.4.6 available. Awaiting user OK to upgrade.

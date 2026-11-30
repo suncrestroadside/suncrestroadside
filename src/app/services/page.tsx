@@ -11,7 +11,7 @@ export default function ServicesPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-slate-900">Our services</h1>
       <p className="text-slate-700">
-        Fixed rates, paid upfront. Pick a service below to start your request.
+        Fixed rates, paid securely by card upfront. Pick a service below to start your request.
       </p>
       <ul className="space-y-6">
         {SERVICES.map((s) => (
@@ -27,7 +27,7 @@ export default function ServicesPage() {
               <h2 className="text-xl font-bold text-slate-900">{s.name}</h2>
               <p className="text-slate-700">{s.description}</p>
               <p className="font-bold text-slate-900">
-                {s.price != null ? formatPrice(s.price) : "Fixed price: confirmed by dispatch"}
+                {s.price != null ? formatPrice(s.price) : (s.priceNote ?? "Price confirmed by dispatch")}
               </p>
               {s.brand && (
                 <Image

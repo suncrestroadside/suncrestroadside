@@ -18,8 +18,8 @@ Services defined once in `src/data/services.ts` (slug, name, description, image)
 ## Towbook
 Server-only client in `src/lib/towbook.ts`. First task: spike to verify API access and what it supports (call creation, location-link SMS). If unsupported, fall back to email-to-dispatch (and Towbook email intake if available) and tell the owner. Payload mapping documented in the file.
 
-## Square
-Payment after service. Preferred: dispatch sends a Square-hosted Payment Link (no code, no card data on our site). Site provides a `/pay` page explaining/linking to it, or Square Web Payments SDK if the owner wants on-site payment (decision in task, needs approval). Amounts never come from the client.
+## Square / payment
+Payment is upfront by card via Square, handled by Towbook (it sends the customer a text link for location + payment). Our site does not take payments or hold Square credentials. Fixed prices shown from `src/data/services.ts`; battery shows a "depends on battery" note. (Supersedes the earlier Square-link/Venmo/Cash App design.)
 
 ## Location
 GPS button (browser geolocation) giving coordinates plus a typed-address fallback. Sent only to Towbook/dispatch, never stored or logged by us.

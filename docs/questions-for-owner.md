@@ -23,3 +23,10 @@ Answered earlier: see docs/owner-answers.md. Phone is set.
 14. **Pay upfront:** confirm payment BEFORE dispatch, even for stranded customers? (Alternative: pay after service.) Venmo/Cash App are confirmed by hand by dispatch.
 15. **Legal pages:** draft templates only; owner to get a review or example.
 16. **Motor club / AAA logos:** later; need written permission to show any logo.
+
+---
+## Update 2026-11-30: what is STILL open
+1. **Towbook API:** send the API documentation (or tell me where to find it) and create an API key. Put the key in Vercel/.env.local, never chat. Also: which Towbook fields should the website fill (name, phone, vehicle, service, notes)? How does it send the location+Square link (SMS automatically)?
+2. Battery installation price: is there a price range or table by battery size to show?
+3. Later (when ready): business email, domain, ZIP list, GitHub/Vercel/Resend/Turnstile accounts, photos, Deka permission, Google tag ID + Business Profile link, legal review.
+Dropped: Venmo/Cash App, business number, motor club page.
