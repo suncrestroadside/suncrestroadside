@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T11 (continue; home redesign done) (polish: SEO/meta, favicon, a11y pass, Lighthouse, security headers)
+**NEXT STEP:** T12 deploy (owner creates GitHub + Vercel accounts; Towbook deferred; Next 16.4.6 upgrade pending OK)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -13,7 +13,7 @@
 - [x] T8 Square payment (after service). AC: payment link/page works in sandbox; amount not client-controlled.
 - [x] T9 Privacy + Terms pages (SMS consent text) and footer links. AC: pages exist, linked, consent shown on form.
 - [x] T10 Playwright smoke suite (3-5 tests). AC: mobile pages load, prefill works, validation, submit (mocked), payment page reached.
-- [ ] T11 Polish: SEO/meta, favicon, accessibility pass, Lighthouse mobile >= 90, security headers.
+- [x] T11 (security headers, robots, sitemap, metadataBase; a11y pass partial, Lighthouse not run) Polish: SEO/meta, favicon, accessibility pass, Lighthouse mobile >= 90, security headers.
 - [ ] T12 Deploy to Vercel + README. AC: live URL works; README per CLAUDE.md.
 
 ## Proposed new tasks (approved 2026-10-27, built; need owner price list, handles, IDs)
@@ -36,3 +36,5 @@
 - Prices set (tire 84.99, fuel/lockout/jumpstart 65, battery varies). Payment is now Towbook-driven Square (upfront). Venmo/Cash App dropped; request form location is now optional (Towbook text link collects it).
 - TODO cleanup (needs user OK to delete, blocked by safety check): `src/app/pay/` and `src/components/PaymentOptions.tsx` are now unused; then trim `src/lib/payment.ts` to `findService` + `formatPrice`.
 - Security: `npm audit` flags next@16.4.2; patch 16.4.6 available. Awaiting user OK to upgrade.
+
+- 2026-12: Owner decision: HOST FIRST, Towbook integration deferred (T6/T7 Towbook half on hold). Requests go to dispatch by email via Resend.

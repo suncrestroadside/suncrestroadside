@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: SITE.name, template: `%s | ${SITE.name}` },
   description: "24/7 roadside help: tire change, battery installation, fuel delivery, lockout and jumpstart.",
 };
