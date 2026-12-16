@@ -8,12 +8,16 @@ test("main pages load on a phone", async ({ page }) => {
   }
 });
 
-test("no horizontal scroll at phone width", async ({ page }) => {
+test("no horizontal scroll at phone width; carousel works", async ({ page }) => {
   await page.goto("/");
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
   expect(overflow).toBe(false);
+
+  // carousel arrows move between photos
+  await page.getByRole("button", { name: "Next photo" }).click();
+  await expect(page.getByRole("button", { name: "Go to photo 2" })).toHaveAttribute("aria-current", "true");
 });
 
 test("service selection prefills the request form", async ({ page }) => {

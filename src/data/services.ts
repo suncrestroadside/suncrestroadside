@@ -23,6 +23,16 @@ export const SERVICES: Service[] = [
     price: 84.99,
   },
   {
+    slug: "tire-plug",
+    name: "Tire plug service",
+    description:
+      "Nail or screw in your tire? We plug the puncture on the spot so you can keep driving on your own tire.",
+    image: "/placeholder-service.svg",
+    imageAlt: "Technician plugging a tire (photo coming soon)",
+    price: null,
+    priceNote: "Price confirmed by dispatch.",
+  },
+  {
     slug: "battery-installation",
     name: "Battery installation",
     description:

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CallBar from "@/components/CallBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleTag from "@/components/GoogleTag";
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: {
       className="h-full antialiased"
     >
       <body className="flex min-h-full flex-col">
+        <CallBar />
         <Header />
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
         <Footer />

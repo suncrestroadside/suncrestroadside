@@ -30,3 +30,6 @@ Answered earlier: see docs/owner-answers.md. Phone is set.
 2. Battery installation price: is there a price range or table by battery size to show?
 3. Later (when ready): business email, domain, ZIP list, GitHub/Vercel/Resend/Turnstile accounts, photos, Deka permission, Google tag ID + Business Profile link, legal review.
 Dropped: Venmo/Cash App, business number, motor club page.
+
+4. **Tire plug service** was added: what is its fixed price? (Shows "price confirmed by dispatch" until then.)
+5. Photos for the home carousel: wide landscape, about 1200x500, with a short description of each.

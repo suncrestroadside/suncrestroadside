@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T11 (polish: SEO/meta, favicon, a11y pass, Lighthouse, security headers)
+**NEXT STEP:** T11 (continue; home redesign done) (polish: SEO/meta, favicon, a11y pass, Lighthouse, security headers)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -23,6 +23,8 @@
 - [x] T16 Google marketing: GA4/Ads tag (consent-aware) + Google Business Profile link. AC: needs approval and IDs from owner.
 
 - [x] T17 Reviews page `/reviews` + home teaser, data in `src/data/reviews.ts` (empty until real reviews supplied; never fabricated). Ref site uses a Trustindex Google widget.
+
+- [x] T18 Home redesign per owner reference (igwtowing.com): sticky call bar, scroll-snap photo carousel (no autoplay, placeholder photos), reviews button, heading block, service cards; added Tire plug service (price TBD); header call button moved to call bar.
 
 ## Open items before launch
 - ALL owner questions live in `docs/questions-for-owner.md`.
