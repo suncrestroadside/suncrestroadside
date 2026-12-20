@@ -6,4 +6,7 @@ export const SITE = {
   serviceArea: process.env.NEXT_PUBLIC_SERVICE_AREA ?? "our local area",
 };
 
-export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;
+export const telHref = (phone: string) => {
+  const d = phone.replace(/\D/g, "");
+  return `tel:+${d.length === 10 ? "1" : ""}${d}`;
+};

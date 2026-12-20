@@ -11,7 +11,6 @@ export default function Header() {
         <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
           <Link href="/services" className="py-2">Services</Link>
           <Link href="/reviews" className="py-2">Reviews</Link>
-          <Link href="/request" className="py-2">Request help</Link>
         </nav>
       </div>
     </header>

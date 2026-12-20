@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { SERVICES } from "@/data/services";
-import { formatPrice } from "@/lib/payment";
+import { formatPrice } from "@/lib/format";
+import { SITE, telHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Services" };
 
@@ -11,7 +11,7 @@ export default function ServicesPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-slate-900">Our services</h1>
       <p className="text-slate-700">
-        Fixed rates, paid securely by card upfront. Pick a service below to start your request.
+        Fixed rates, paid upfront. Call us any time, 24/7, to get help.
       </p>
       <ul className="space-y-6">
         {SERVICES.map((s) => (
@@ -37,12 +37,12 @@ export default function ServicesPage() {
                   height={40}
                 />
               )}
-              <Link
-                href={`/request?service=${s.slug}`}
+              <a
+                href={telHref(SITE.phone)}
                 className="inline-block rounded-lg bg-amber-500 px-5 py-3 font-bold text-slate-900"
               >
-                Request {s.name.toLowerCase()}
-              </Link>
+                Call for {s.name.toLowerCase()}: {SITE.phone}
+              </a>
             </div>
           </li>
         ))}

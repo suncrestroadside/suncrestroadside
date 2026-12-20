@@ -41,3 +41,6 @@ Vercel Hobby $0 (Pro $20 if commercial terms require it; commercial use technica
 
 ## Tailwind integration
 `@tailwindcss/turbopack` (installed by the official create-next-app Tailwind template) is the Tailwind build plugin, part of the approved Tailwind CSS choice.
+
+## UPDATE 2026-12-20: phone-only
+No API routes, request form, email, Towbook or payment code remain. Site is static pages; env vars are only NEXT_PUBLIC_DISPATCH_PHONE, NEXT_PUBLIC_SERVICE_AREA, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GA_ID, NEXT_PUBLIC_GOOGLE_BUSINESS_URL. Cost: domain + Vercel (Pro for commercial use). Sections above about the request flow, Towbook, Square, email and Turnstile are historical.

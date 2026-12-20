@@ -4,7 +4,7 @@ import ReviewList from "@/components/ReviewList";
 import { GALLERY } from "@/data/gallery";
 import { REVIEWS } from "@/data/reviews";
 import { SERVICES } from "@/data/services";
-import { formatPrice } from "@/lib/payment";
+import { formatPrice } from "@/lib/format";
 import { SITE, telHref } from "@/lib/site";
 
 export default function Home() {
@@ -28,7 +28,7 @@ export default function Home() {
         </h1>
         <p className="text-lg text-slate-700">
           Dead battery, flat tire, locked out or out of gas? We come to you with fixed,
-          upfront prices.
+          upfront prices. Just call.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <a
@@ -37,12 +37,6 @@ export default function Home() {
           >
             Call now: {SITE.phone}
           </a>
-          <Link
-            href="/request"
-            className="rounded-lg border-2 border-slate-900 px-6 py-4 text-lg font-bold text-slate-900"
-          >
-            Request help online
-          </Link>
         </div>
       </section>
 
@@ -58,12 +52,12 @@ export default function Home() {
               <p className="font-bold text-slate-900">
                 {s.price != null ? formatPrice(s.price) : (s.priceNote ?? "Price confirmed by dispatch")}
               </p>
-              <Link
-                href={`/request?service=${s.slug}`}
+              <a
+                href={telHref(SITE.phone)}
                 className="mt-auto inline-block py-2 font-semibold underline"
               >
-                Request {s.name.toLowerCase()}
-              </Link>
+                Call for {s.name.toLowerCase()}
+              </a>
             </li>
           ))}
         </ul>

@@ -12,7 +12,7 @@ export default function Terms() {
       </p>
       <h2 className="text-xl font-bold">Service</h2>
       <p>
-        {SITE.name} provides roadside assistance. Submitting a request online
+        {SITE.name} provides roadside assistance. Calling us
         is not a guarantee of service or of an arrival time. Response times
         depend on availability, distance and conditions. In an emergency, call
         911.
@@ -22,11 +22,11 @@ export default function Terms() {
         Services are charged at the fixed rate shown on our website, or, where
         noted (for example battery installation), at the price confirmed by our
         dispatcher. Payment is made upfront by card through Square before
-        dispatch.
+        dispatch, arranged by phone.
       </p>
       <h2 className="text-xl font-bold">Your responsibilities</h2>
       <p>
-        You confirm the information you provide is accurate, that you are the
+        You confirm the information you give us is accurate, that you are the
         owner or authorized to request service for the vehicle, and that you
         are in a safe location.
       </p>

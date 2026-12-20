@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T12 deploy (owner creates GitHub + Vercel accounts; Towbook deferred; Next 16.4.6 upgrade pending OK)
+**NEXT STEP:** T12 deploy (owner creates GitHub + Vercel accounts; Next 16.4.6 upgrade pending OK)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -26,15 +26,15 @@
 
 - [x] T18 Home redesign per owner reference (igwtowing.com): sticky call bar, scroll-snap photo carousel (no autoplay, placeholder photos), reviews button, heading block, service cards; added Tire plug service (price TBD); header call button moved to call bar.
 
-## Open items before launch
-- ALL owner questions live in `docs/questions-for-owner.md`.
-- Owner: dispatch phone/email, verified Resend sender, service area, real photos, Deka logo permission, Square payment link, Turnstile keys.
-- Owner: Towbook API access (T6). Until then requests go to dispatch by email.
-- Legal pages are draft templates: have them reviewed. Decide on a required SMS-consent checkbox (TCPA) and reconcile SMS wording with what Towbook actually sends.
+## Open items before launch (phone-only site)
+- ALL owner questions live in `docs/questions-for-owner.md` (see its 2026-12-20 update).
+- Owner: GitHub + Vercel accounts, domain connected, service-area text, photos (1200x500), tire plug + battery prices, Deka permission, Google Business link / tag ID, legal page review.
+- T12 acceptance: set NEXT_PUBLIC_DISPATCH_PHONE in Vercel and verify every call button dials the real number; confirm Terms wording (card payment arranged by phone) with the owner; decide on Next 16.4.6 security upgrade.
 
 ## 2026-11-30 changes
 - Prices set (tire 84.99, fuel/lockout/jumpstart 65, battery varies). Payment is now Towbook-driven Square (upfront). Venmo/Cash App dropped; request form location is now optional (Towbook text link collects it).
-- TODO cleanup (needs user OK to delete, blocked by safety check): `src/app/pay/` and `src/components/PaymentOptions.tsx` are now unused; then trim `src/lib/payment.ts` to `findService` + `formatPrice`.
 - Security: `npm audit` flags next@16.4.2; patch 16.4.6 available. Awaiting user OK to upgrade.
 
 - 2026-12: Owner decision: HOST FIRST, Towbook integration deferred (T6/T7 Towbook half on hold). Requests go to dispatch by email via Resend.
+
+- 2026-12-20: Owner decision: PHONE CALLS ONLY. Removed request form, /request, confirmation, /pay, request API, Resend/Turnstile/rate-limit/validation, Towbook stub. T4-T8 and T13-T15 superseded (recoverable from git history). Call buttons replace all "Request" buttons. Privacy/Terms rewritten for no data collection. No accounts needed for Resend/Turnstile.

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ReviewList from "@/components/ReviewList";
 import Stars from "@/components/Stars";
 import { REVIEWS } from "@/data/reviews";
+import { SITE, telHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Customer reviews" };
 
@@ -39,7 +39,7 @@ export default function ReviewsPage() {
         <p className="text-slate-700">Customer reviews are coming soon.</p>
       )}
       <p>
-        <Link href="/request" className="font-semibold underline">Need help now? Request service</Link>
+        <a href={telHref(SITE.phone)} className="font-semibold underline">Need help now? Call {SITE.phone}</a>
       </p>
     </div>
   );

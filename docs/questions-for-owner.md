@@ -33,3 +33,7 @@ Dropped: Venmo/Cash App, business number, motor club page.
 
 4. **Tire plug service** was added: what is its fixed price? (Shows "price confirmed by dispatch" until then.)
 5. Photos for the home carousel: wide landscape, about 1200x500, with a short description of each.
+
+---
+## Update 2026-12-20: phone-only site
+Most questions above no longer apply (Towbook, Square links, Venmo/Cash App, Resend, Turnstile, email). Still needed: GitHub account, Vercel account, domain connection, ZIP/service area text, photos (1200x500), battery + tire plug prices, Deka permission, Google Business link / tag ID, legal review.
