@@ -23,7 +23,7 @@ export default function ZipMap({
           {poBox && (
             <p
               role="status"
-              className="rounded-lg bg-emerald-100 px-3 py-2 text-sm font-bold text-emerald-900"
+              className="rounded-lg bg-sky-100 px-3 py-2 text-sm font-bold text-sky-900"
             >
               {selected} is a PO box ZIP in this area: covered (no map shape)
             </p>
@@ -32,12 +32,12 @@ export default function ZipMap({
             viewBox={`0 0 ${region.w} ${region.h}`}
             role="group"
             aria-label={`Map of ${region.name} ZIP areas`}
-            className={`h-auto w-full rounded-lg bg-slate-50 ${poBox ? "ring-4 ring-emerald-600" : ""}`}
+            className={`h-auto w-full rounded-lg bg-slate-50 ${poBox ? "ring-4 ring-sky-600" : ""}`}
           >
             {region.shapes.map((s) => {
               const on = selected === s.zip;
-              // One "covered" color for every area: green, never amber (amber means "call").
-              const fill = on ? "fill-emerald-600" : "fill-emerald-200";
+              // One "covered" color for every area: sky blue with a navy selection (amber means "call").
+              const fill = on ? "fill-slate-900" : "fill-sky-200";
               return (
                 <path
                   key={s.zip}
@@ -53,7 +53,7 @@ export default function ZipMap({
                       onSelect(s.zip);
                     }
                   }}
-                  className={`${fill} cursor-pointer stroke-emerald-800 hover:opacity-80 focus:outline-none focus-visible:stroke-black`}
+                  className={`${fill} cursor-pointer stroke-sky-700 hover:opacity-80 focus:outline-none focus-visible:stroke-black`}
                   strokeWidth={on ? 2.5 : 1.2}
                   strokeLinejoin="round"
                 />

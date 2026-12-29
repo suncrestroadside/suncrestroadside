@@ -44,7 +44,7 @@ export default function ZipChecker() {
       {clean.length === 5 && <CallButton className="w-full sm:w-auto" />}
 
       <div className="space-y-2">
-        <p className="text-sm text-slate-700">Or tap your area on the map. Green areas are covered.</p>
+        <p className="text-sm text-slate-700">Or tap your area on the map. Blue areas are covered.</p>
         <ZipMap selected={clean} onSelect={setZip} />
         <p className="text-sm text-slate-700">
           These PO-box ZIPs are covered too but don&apos;t show on the map: 24505, 24506, 24513, 24514. Maps are approximate.
