@@ -13,7 +13,8 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
     const el = track.current;
     if (!el) return;
     const n = Math.max(0, Math.min(slides.length - 1, i));
-    el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: n * el.clientWidth, behavior: calm ? "auto" : "smooth" });
   };
   const onScroll = () => {
     const el = track.current;
@@ -21,7 +22,7 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
   };
 
   const arrow =
-    "absolute top-1/2 -translate-y-1/2 rounded-full bg-slate-900/70 px-3 py-2 text-2xl text-white";
+    "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/80 text-2xl text-white";
 
   return (
     <section aria-roledescription="carousel" aria-label="Our work" className="relative">
@@ -46,7 +47,8 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
               width={1200}
               height={500}
               priority={i === 0}
-              className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="aspect-[12/5] w-full object-cover"
             />
           </div>
         ))}
@@ -70,7 +72,7 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
                 className="flex h-11 w-11 items-center justify-center"
               >
                 <span
-                  className={`h-3 w-3 rounded-full ${i === index ? "bg-slate-900" : "bg-slate-300"}`}
+                  className={`h-3 w-3 rounded-full ${i === index ? "bg-slate-900" : "bg-slate-500"}`}
                 />
               </button>
             ))}

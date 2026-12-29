@@ -17,7 +17,7 @@ export const SERVICES: Service[] = [
     slug: "tire-change",
     name: "Tire change",
     description:
-      "Flat tire? We'll swap it for your spare so you can get back on the road safely.",
+      "Flat tire? We'll put your spare on so you can get going again. Please have a usable spare in the car.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician changing a tire (photo coming soon)",
     price: 75,
@@ -26,7 +26,7 @@ export const SERVICES: Service[] = [
     slug: "tire-plug",
     name: "Tire plug service",
     description:
-      "Nail or screw in your tire? We plug the puncture on the spot so you can keep driving on your own tire.",
+      "Nail or screw in your tire? We can plug many punctures, so you keep your own tire and get back on the road.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician plugging a tire (photo coming soon)",
     price: 89,
@@ -35,18 +35,18 @@ export const SERVICES: Service[] = [
     slug: "battery-installation",
     name: "Battery installation",
     description:
-      "Dead battery that won't hold a charge? We install a new Deka battery on the spot.",
+      "Dead battery that won't hold a charge? We install a new Deka battery.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician installing a battery (photo coming soon)",
     price: null,
-    priceNote: "Price depends on the battery. Dispatch will confirm before you pay.",
+    priceNote: "Price depends on the battery. We'll tell you the exact price on the phone before you pay.",
     brand: { name: "Deka", logo: "/placeholder-deka.svg" },
   },
   {
     slug: "fuel-delivery",
     name: "Fuel delivery",
     description:
-      "Out of gas? We bring fuel to you at the roadside, so you don't have to walk.",
+      "Out of gas? We'll bring fuel to you, so you don't have to walk to a station.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician delivering fuel (photo coming soon)",
     price: 75,
@@ -55,7 +55,7 @@ export const SERVICES: Service[] = [
     slug: "lockout",
     name: "Lockout",
     description:
-      "Locked your keys in the car? We get you back in without damaging your vehicle.",
+      "Keys locked in the car? We'll get you back in with care for your vehicle.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician performing a lockout service (photo coming soon)",
     price: 75,
@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
     slug: "jumpstart",
     name: "Jumpstart",
     description:
-      "Battery died? We'll jumpstart your vehicle and get the engine running again.",
+      "Battery died? We'll jump-start your car right where you are.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician jumpstarting a vehicle (photo coming soon)",
     price: 75,

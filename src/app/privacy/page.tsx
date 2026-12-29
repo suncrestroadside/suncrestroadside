@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function Privacy() {
   return (
-    <article className="space-y-4 text-slate-800">
+    <article className="max-w-3xl space-y-4 text-slate-800">
       <h1 className="text-3xl font-bold text-slate-900">Privacy Policy</h1>
       <p className="text-sm">
         Draft template. Have it reviewed by a qualified professional before launch.

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import CallButton from "@/components/CallButton";
 import ReviewList from "@/components/ReviewList";
 import Stars from "@/components/Stars";
 import { REVIEWS } from "@/data/reviews";
-import { SITE, telHref } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Customer reviews" };
+export const metadata: Metadata = {
+  title: "Customer reviews",
+  description: "Customer reviews for Suncrest Roadside Services in Lynchburg, Forest and Roanoke VA.",
+  alternates: { canonical: "/reviews" },
+};
 
 export default function ReviewsPage() {
   const googleUrl = process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL;
@@ -14,13 +18,13 @@ export default function ReviewsPage() {
     : 0;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-slate-900">Customer reviews</h1>
+    <div className="max-w-3xl space-y-6">
+      <h1 className="text-3xl font-bold text-slate-900 md:text-4xl">Customer reviews</h1>
       {hasLink && (
         <a
           href={googleUrl}
           rel="noopener noreferrer"
-          className="inline-block rounded-lg bg-amber-500 px-5 py-3 font-bold text-slate-900"
+          className="inline-flex min-h-12 items-center rounded-xl border-2 border-slate-900 px-5 py-3 font-bold text-slate-900"
         >
           See and leave a review on Google
         </a>
@@ -36,11 +40,11 @@ export default function ReviewsPage() {
           <ReviewList />
         </>
       ) : (
-        <p className="text-slate-700">Customer reviews are coming soon.</p>
+        <p className="text-lg text-slate-700">
+          No reviews are posted on this site yet. Call us any time, 24/7.
+        </p>
       )}
-      <p>
-        <a href={telHref(SITE.phone)} className="font-semibold underline">Need help now? Call {SITE.phone}</a>
-      </p>
+      <CallButton />
     </div>
   );
 }
