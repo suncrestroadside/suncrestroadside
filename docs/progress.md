@@ -41,3 +41,4 @@
 
 - 2026-12-28: Prices: tire change/fuel/lockout/jumpstart $75, tire plug $89, battery varies. Service area ZIPs added (Lynchburg/Forest + Roanoke) in src/data/service-area.ts. Site is LIVE at suncrestroadside.com (Vercel, manual deploy). Photos due next day.
 - 2026-12-28: ZIP checker + chips on home (src/components/ZipChecker.tsx). Next.js 16.4.6 + audit fix applied, 0 vulns.
+- 2026-12-28: static ZIP map (src/components/ZipMap.tsx, data from Census ZCTA in src/data/zip-shapes.ts); PO-box ZIPs 24505/24506/24513/24514 have no shape.

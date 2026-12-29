@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ZipMap from "@/components/ZipMap";
 import { SERVICE_AREAS } from "@/data/service-area";
 import { SITE, telHref } from "@/lib/site";
 
@@ -48,6 +49,14 @@ export default function ZipChecker() {
           Call {SITE.phone}
         </a>
       )}
+
+      <div className="space-y-2">
+        <p className="text-sm text-slate-700">Or tap your area on the map (colored areas are covered):</p>
+        <ZipMap selected={clean} onSelect={setZip} />
+        <p className="text-xs text-slate-600">
+          Also covered, with no map area (PO box ZIPs): 24505, 24506, 24513, 24514. Maps are approximate.
+        </p>
+      </div>
 
       <div className="space-y-3">
         {SERVICE_AREAS.map((a) => (
