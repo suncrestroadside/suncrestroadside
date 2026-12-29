@@ -36,6 +36,8 @@ test("ZIP checker says whether a ZIP is covered", async ({ page }) => {
   await expect(page.getByText("isn't in our listed area")).toBeVisible();
   await page.getByRole("button", { name: "Check ZIP 24011" }).click();
   await expect(page.getByText("Yes, we serve 24011 (Roanoke)")).toBeVisible();
+  await input.fill("24505");
+  await expect(page.getByText("24505 is a PO box ZIP in this area")).toBeVisible();
   await page.getByRole("button", { name: "ZIP 24501", exact: true }).click();
   await expect(page.getByText("Yes, we serve 24501")).toBeVisible();
 });
