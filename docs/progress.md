@@ -38,3 +38,5 @@
 - 2026-12: Owner decision: HOST FIRST, Towbook integration deferred (T6/T7 Towbook half on hold). Requests go to dispatch by email via Resend.
 
 - 2026-12-20: Owner decision: PHONE CALLS ONLY. Removed request form, /request, confirmation, /pay, request API, Resend/Turnstile/rate-limit/validation, Towbook stub. T4-T8 and T13-T15 superseded (recoverable from git history). Call buttons replace all "Request" buttons. Privacy/Terms rewritten for no data collection. No accounts needed for Resend/Turnstile.
+
+- 2026-12-28: Prices: tire change/fuel/lockout/jumpstart $75, tire plug $89, battery varies. Service area ZIPs added (Lynchburg/Forest + Roanoke) in src/data/service-area.ts. Site is LIVE at suncrestroadside.com (Vercel, manual deploy). Photos due next day.

@@ -20,7 +20,7 @@ export const SERVICES: Service[] = [
       "Flat tire? We'll swap it for your spare so you can get back on the road safely.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician changing a tire (photo coming soon)",
-    price: 84.99,
+    price: 75,
   },
   {
     slug: "tire-plug",
@@ -29,8 +29,7 @@ export const SERVICES: Service[] = [
       "Nail or screw in your tire? We plug the puncture on the spot so you can keep driving on your own tire.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician plugging a tire (photo coming soon)",
-    price: null,
-    priceNote: "Price confirmed by dispatch.",
+    price: 89,
   },
   {
     slug: "battery-installation",
@@ -50,7 +49,7 @@ export const SERVICES: Service[] = [
       "Out of gas? We bring fuel to you at the roadside, so you don't have to walk.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician delivering fuel (photo coming soon)",
-    price: 65,
+    price: 75,
   },
   {
     slug: "lockout",
@@ -59,7 +58,7 @@ export const SERVICES: Service[] = [
       "Locked your keys in the car? We get you back in without damaging your vehicle.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician performing a lockout service (photo coming soon)",
-    price: 65,
+    price: 75,
   },
   {
     slug: "jumpstart",
@@ -68,6 +67,6 @@ export const SERVICES: Service[] = [
       "Battery died? We'll jumpstart your vehicle and get the engine running again.",
     image: "/placeholder-service.svg",
     imageAlt: "Technician jumpstarting a vehicle (photo coming soon)",
-    price: 65,
+    price: 75,
   },
 ];
