@@ -4,7 +4,7 @@ import ReviewList from "@/components/ReviewList";
 import { GALLERY } from "@/data/gallery";
 import { REVIEWS } from "@/data/reviews";
 import { SERVICES } from "@/data/services";
-import { SERVICE_AREAS } from "@/data/service-area";
+import ZipChecker from "@/components/ZipChecker";
 import { formatPrice } from "@/lib/format";
 import { SITE, telHref } from "@/lib/site";
 
@@ -83,12 +83,8 @@ export default function Home() {
         <h2 id="area-heading" className="text-2xl font-bold text-slate-900">
           Service area
         </h2>
-        <p className="text-slate-700">Open 24 hours a day, 7 days a week, in these ZIP codes:</p>
-        {SERVICE_AREAS.map((a) => (
-          <p key={a.name} className="text-slate-700">
-            <strong>{a.name}:</strong> {a.zips.join(", ")}
-          </p>
-        ))}
+        <p className="text-slate-700">Open 24 hours a day, 7 days a week.</p>
+        <ZipChecker />
         <p className="text-slate-700">
           Not sure you&apos;re covered?{" "}
           <a href={telHref(SITE.phone)} className="font-semibold underline">Call {SITE.phone}</a>.

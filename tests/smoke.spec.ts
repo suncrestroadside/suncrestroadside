@@ -27,6 +27,17 @@ test("call buttons use tel links", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Call now/ }).first()).toHaveAttribute("href", /^tel:/);
 });
 
+test("ZIP checker says whether a ZIP is covered", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByLabel("Enter your ZIP code to see if we cover you");
+  await input.fill("24501");
+  await expect(page.getByText("Yes, we serve 24501")).toBeVisible();
+  await input.fill("90210");
+  await expect(page.getByText("isn't in our listed area")).toBeVisible();
+  await page.getByRole("button", { name: "Check ZIP 24011" }).click();
+  await expect(page.getByText("Yes, we serve 24011 (Roanoke)")).toBeVisible();
+});
+
 test("old request routes are gone", async ({ page }) => {
   expect((await page.goto("/request"))?.status()).toBe(404);
 });

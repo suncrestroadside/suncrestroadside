@@ -1,6 +1,6 @@
 # Progress
 
-**NEXT STEP:** T12 deploy (owner creates GitHub + Vercel accounts; Next 16.4.6 upgrade pending OK)
+**NEXT STEP:** T12 deploy (owner creates GitHub + Vercel accounts; Next 16.4.6 upgrade DONE 2026-12-28)
 
 ## Tasks
 - [x] T1 Setup: Next.js + TS + Tailwind, scripts `typecheck`/`lint`/`build`, `.env.example`, shared layout (header w/ tap-to-call, footer). AC: all three checks pass; layout renders on 375px.
@@ -40,3 +40,4 @@
 - 2026-12-20: Owner decision: PHONE CALLS ONLY. Removed request form, /request, confirmation, /pay, request API, Resend/Turnstile/rate-limit/validation, Towbook stub. T4-T8 and T13-T15 superseded (recoverable from git history). Call buttons replace all "Request" buttons. Privacy/Terms rewritten for no data collection. No accounts needed for Resend/Turnstile.
 
 - 2026-12-28: Prices: tire change/fuel/lockout/jumpstart $75, tire plug $89, battery varies. Service area ZIPs added (Lynchburg/Forest + Roanoke) in src/data/service-area.ts. Site is LIVE at suncrestroadside.com (Vercel, manual deploy). Photos due next day.
+- 2026-12-28: ZIP checker + chips on home (src/components/ZipChecker.tsx). Next.js 16.4.6 + audit fix applied, 0 vulns.
